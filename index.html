@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Autokey Vigenère Cipher | AutoKeyCrypt</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION ================= -->
+
+    <header>
+        <nav class="navbar">
+
+            <h2 class="logo">AutoKey<span>Crypt</span></h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#encryption">Encryption</a></li>
+                <li><a href="#decryption">Decryption</a></li>
+                <li><a href="#working">Working</a></li>
+                <li><a href="#attacks">Attacks</a></li>
+                <li><a href="#limitations">Limitations</a></li>
+                <li><a href="#countermeasures">Protection</a></li>
+                <li><a href="#applications">Applications</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- ================= HOME ================= -->
+
+    <section id="home" class="home">
+
+        <div class="home-content">
+
+            <p class="tagline">
+                INFORMATION SECURITY PROJECT
+            </p>
+
+            <h1>
+                Autokey Vigenère <span>Cipher</span>
+            </h1>
+
+            <h3>
+                Explore the Science of Cryptography
+            </h3>
+
+            <p>
+                Discover how the Autokey Vigenère Cipher
+                transforms readable messages into encrypted
+                text using an initial secret key and plaintext.
+            </p>
+
+            <a href="#encryption" class="btn">
+                Get Started
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ENCRYPTION ================= -->
+
+    <section id="encryption" class="section">
+
+        <h2>Message Encryption</h2>
+
+        <p class="subtitle">
+            Convert your plaintext into encrypted ciphertext.
+        </p>
+
+        <div class="cipher-box">
+
+            <label for="plainText">
+                Enter Plaintext
+            </label>
+
+            <textarea
+                id="plainText"
+                placeholder="Write your message here..."
+            ></textarea>
+
+
+            <label for="encryptKey">
+                Enter Initial Secret Key
+            </label>
+
+            <input
+                type="text"
+                id="encryptKey"
+                placeholder="Enter your key..."
+            >
+
+
+            <button id="encryptBtn">
+                Encrypt Message
+            </button>
+
+
+            <label for="cipherText">
+                Encrypted Ciphertext
+            </label>
+
+            <textarea
+                id="cipherText"
+                readonly
+                placeholder="Encrypted message appears here..."
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DECRYPTION ================= -->
+
+    <section id="decryption" class="section">
+
+        <h2>Message Decryption</h2>
+
+        <p class="subtitle">
+            Recover your original message from ciphertext.
+        </p>
+
+        <div class="cipher-box">
+
+            <label for="encryptedInput">
+                Enter Ciphertext
+            </label>
+
+            <textarea
+                id="encryptedInput"
+                placeholder="Enter encrypted message..."
+            ></textarea>
+
+
+            <label for="decryptKey">
+                Enter Original Initial Key
+            </label>
+
+            <input
+                type="text"
+                id="decryptKey"
+                placeholder="Enter your key..."
+            >
+
+
+            <button id="decryptBtn">
+                Decrypt Message
+            </button>
+
+
+            <label for="decryptedOutput">
+                Decrypted Plaintext
+            </label>
+
+            <textarea
+                id="decryptedOutput"
+                readonly
+                placeholder="Decrypted message appears here..."
+            ></textarea>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WORKING PRINCIPLE ================= -->
+
+    <section id="working" class="section">
+
+        <h2>
+            Working Principle of Autokey Vigenère Cipher
+        </h2>
+
+        <p class="subtitle">
+            Understand how the encryption and decryption algorithms work.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Introduction</h3>
+
+            <p>
+                The Autokey Vigenère Cipher is a classical
+                polyalphabetic substitution cipher. It uses
+                an initial secret key and extends the keystream
+                using plaintext characters.
+            </p>
+
+            <p>
+                Unlike the ordinary Vigenère Cipher, which
+                repeats its initial key, the plaintext-autokey
+                variant appends plaintext characters to the
+                initial key.
+            </p>
+
+
+            <h3>2. How the Algorithm Works</h3>
+
+            <p>
+                The encryption process follows these steps:
+            </p>
+
+            <ol>
+                <li>Take the original plaintext message.</li>
+                <li>Choose an initial secret key.</li>
+                <li>Extend the key using plaintext characters.</li>
+                <li>Convert letters into numbers from 0 to 25.</li>
+                <li>Add plaintext and keystream values.</li>
+                <li>Apply modulo 26 to obtain ciphertext.</li>
+            </ol>
+
+
+            <h3>3. Encryption Example</h3>
+
+            <p><strong>Plaintext:</strong> HELLO</p>
+
+            <p><strong>Initial Key:</strong> KEY</p>
+
+            <p><strong>Extended Keystream:</strong> KEYHE</p>
+
+
+            <table>
+
+                <tr>
+                    <th>Position</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                </tr>
+
+                <tr>
+                    <td>Plaintext</td>
+                    <td>H</td>
+                    <td>E</td>
+                    <td>L</td>
+                    <td>L</td>
+                    <td>O</td>
+                </tr>
+
+                <tr>
+                    <td>Keystream</td>
+                    <td>K</td>
+                    <td>E</td>
+                    <td>Y</td>
+                    <td>H</td>
+                    <td>E</td>
+                </tr>
+
+                <tr>
+                    <td>Ciphertext</td>
+                    <td>R</td>
+                    <td>I</td>
+                    <td>J</td>
+                    <td>S</td>
+                    <td>S</td>
+                </tr>
+
+            </table>
+
+
+            <p>
+                Final encrypted message:
+                <strong>RIJSS</strong>
+            </p>
+
+
+            <h3>4. Encryption Formula</h3>
+
+            <div class="formula">
+                C = (P + K) mod 26
+            </div>
+
+            <p>
+                C = Ciphertext value<br>
+                P = Plaintext value<br>
+                K = Keystream value
+            </p>
+
+
+            <h3>5. Decryption Formula</h3>
+
+            <div class="formula">
+                P = (C - K + 26) mod 26
+            </div>
+
+            <p>
+                During decryption, the keystream is reconstructed
+                using the initial key and the plaintext characters
+                recovered so far.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ATTACKS ================= -->
+
+    <section id="attacks" class="section">
+
+        <h2>Cryptographic Attacks</h2>
+
+        <p class="subtitle">
+            Understanding different techniques attackers may use
+            to compromise the Autokey Vigenère Cipher.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Brute-Force Attack</h3>
+
+            <p>
+                A brute-force attack involves trying different
+                possible initial keys until the correct plaintext
+                is discovered.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Short keys can be guessed more easily.</li>
+                <li>Confidential messages may be exposed.</li>
+                <li>Small key spaces make exhaustive searching practical.</li>
+            </ul>
+
+
+            <h3>2. Frequency Analysis Attack</h3>
+
+            <p>
+                Frequency analysis studies the occurrence of
+                letters in ciphertext. Although plaintext Autokey
+                reduces the simple repetition patterns found in
+                ordinary Vigenère, statistical clues may still
+                assist an attacker, especially with sufficient
+                ciphertext and language knowledge.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Language patterns may provide useful clues.</li>
+                <li>Statistical information may assist cryptanalysis.</li>
+                <li>It may help an attacker identify likely plaintext.</li>
+            </ul>
+
+
+            <h3>3. Known-Plaintext Attack</h3>
+
+            <p>
+                In a known-plaintext attack, an attacker knows
+                some original plaintext and its corresponding
+                ciphertext. The attacker can calculate the
+                corresponding keystream values using:
+            </p>
+
+            <div class="formula">
+                K = (C - P + 26) mod 26
+            </div>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Corresponding keystream values can be recovered.</li>
+                <li>Known plaintext reveals information about the cipher.</li>
+                <li>If the initial key positions are known, the initial key can be exposed.</li>
+            </ul>
+
+
+            <h3>4. Chosen-Plaintext Attack</h3>
+
+            <p>
+                In a chosen-plaintext attack, an attacker can
+                select a message and obtain its encrypted
+                ciphertext. By selecting carefully designed
+                messages, the attacker can study the encryption
+                process and obtain information about the key.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Initial key information may be exposed.</li>
+                <li>The encryption process can be studied.</li>
+                <li>Predictable implementations become easier to analyze.</li>
+            </ul>
+
+
+            <h3>5. Ciphertext-Only Attack</h3>
+
+            <p>
+                In this attack, an attacker has access only to
+                encrypted messages and does not know their
+                corresponding plaintext or initial key.
+                The attacker studies the ciphertext to discover
+                statistical and structural information.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Language patterns may provide clues.</li>
+                <li>Repeated message structures may reveal information.</li>
+                <li>Long ciphertexts may provide more material for analysis.</li>
+            </ul>
+
+
+            <h3>6. Key-Reuse Attack</h3>
+
+            <p>
+                If the same initial key is reused for multiple
+                messages, the first key-length portions of their
+                keystreams are identical. Comparing these
+                ciphertext portions can reveal relationships
+                between the original messages.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Relationships between messages may be discovered.</li>
+                <li>Information about plaintext may be exposed.</li>
+                <li>Reusing keys increases cryptographic risk.</li>
+            </ul>
+
+
+            <h3>7. Ciphertext Manipulation Attack</h3>
+
+            <p>
+                The cipher does not provide integrity protection.
+                An attacker may modify ciphertext characters
+                during transmission. Since encryption uses
+                modular addition, changing ciphertext values
+                can affect the decrypted plaintext.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Decrypted messages may be modified.</li>
+                <li>Recipients cannot reliably detect tampering.</li>
+                <li>Message integrity can be compromised.</li>
+            </ul>
+
+
+            <h3>8. Weak-Key Attack</h3>
+
+            <p>
+                An attacker may target predictable initial keys
+                such as common words, names or simple sequences.
+                Such keys have less effective security than
+                unpredictable keys.
+            </p>
+
+            <p><strong>Impact:</strong></p>
+
+            <ul>
+                <li>Key guessing becomes easier.</li>
+                <li>Dictionary-based guessing may succeed.</li>
+                <li>Encrypted information may be recovered.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LIMITATIONS ================= -->
+
+    <section id="limitations" class="section">
+
+        <h2>Limitations and Drawbacks</h2>
+
+        <p class="subtitle">
+            Understanding the weaknesses and restrictions
+            of the Autokey Vigenère Cipher.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Vulnerability to Cryptanalysis</h3>
+
+            <p>
+                The cipher is vulnerable to different cryptographic
+                analysis techniques. Its mathematical structure
+                can reveal information about encrypted messages.
+            </p>
+
+
+            <h3>2. Weak Initial Keys</h3>
+
+            <p>
+                Short, predictable or commonly used initial keys
+                can make the cipher easier to attack.
+            </p>
+
+
+            <h3>3. Known-Plaintext Weakness</h3>
+
+            <p>
+                If an attacker knows some original plaintext
+                and its corresponding ciphertext, information
+                about the keystream can be obtained.
+            </p>
+
+
+            <h3>4. No Authentication</h3>
+
+            <p>
+                The cipher does not provide message authentication.
+                It cannot reliably detect whether encrypted
+                information has been modified.
+            </p>
+
+
+            <h3>5. Limited Character Support</h3>
+
+            <p>
+                Traditional implementations generally operate
+                on the English alphabet from A to Z and need
+                additional handling for other characters.
+            </p>
+
+
+            <h3>6. Not Suitable for Modern Security</h3>
+
+            <p>
+                It is a historical encryption technique and
+                should not be used to protect sensitive modern
+                information.
+            </p>
+
+
+            <h3>7. Predictable Keystream</h3>
+
+            <p>
+                In plaintext Autokey, the keystream is extended
+                using previous plaintext characters. Therefore,
+                it is not generated from an independent source
+                of cryptographically secure randomness.
+            </p>
+
+
+            <h3>8. Initial Key Dependency</h3>
+
+            <p>
+                The security of the cipher depends heavily on
+                the initial secret key. If the initial key is
+                discovered, the attacker can reconstruct the
+                keystream and decrypt the message.
+            </p>
+
+
+            <h3>9. Key-Reuse Risk</h3>
+
+            <p>
+                Reusing the same initial key for different
+                messages creates identical keystream portions
+                at the beginning of those messages. This can
+                reveal relationships between plaintext messages.
+            </p>
+
+
+            <h3>10. No Integrity Verification</h3>
+
+            <p>
+                The cipher does not include a mechanism to
+                verify whether ciphertext has been changed
+                during transmission. It cannot independently
+                guarantee message authenticity or integrity.
+            </p>
+
+
+            <h3>11. No Built-in Key Authentication</h3>
+
+            <p>
+                The algorithm does not provide a mechanism
+                to verify the identity of the person who
+                generated or sent an encrypted message.
+            </p>
+
+
+            <h3>12. Limited Alphabet Support</h3>
+
+            <p>
+                The traditional algorithm operates on the
+                English alphabet from A to Z. Numbers,
+                punctuation, spaces and other languages
+                require additional implementation rules.
+            </p>
+
+
+            <h3>13. Error Propagation During Decryption</h3>
+
+            <p>
+                Since plaintext characters are used to generate
+                later keystream characters, an incorrect
+                recovered plaintext character can affect
+                subsequent decryption positions.
+            </p>
+
+
+            <h3>14. Limited Practical Security</h3>
+
+            <p>
+                The cipher lacks the security features and
+                cryptographic strength required by modern
+                communication systems. It should only be
+                used for educational purposes.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= COUNTERMEASURES ================= -->
+
+    <section id="countermeasures" class="section">
+
+        <h2>Countermeasures and Protection</h2>
+
+        <p class="subtitle">
+            Security measures to reduce the risks of
+            cryptographic attacks.
+        </p>
+
+        <div class="info-content">
+
+
+            <h3>1. Protection Against Brute-Force Attacks</h3>
+
+            <ul>
+                <li>Avoid short and predictable initial keys.</li>
+                <li>Use sufficiently long and unpredictable keys.</li>
+                <li>Never rely on simple dictionary words as secret keys.</li>
+                <li>Use modern cryptographic algorithms for actual security.</li>
+            </ul>
+
+
+            <h3>2. Protection Against Frequency Analysis</h3>
+
+            <ul>
+                <li>Understand the statistical weaknesses of classical ciphers.</li>
+                <li>Avoid using classical substitution methods for confidential information.</li>
+                <li>Use modern encryption algorithms designed to resist statistical cryptanalysis.</li>
+            </ul>
+
+
+            <h3>3. Protection Against Known-Plaintext Attacks</h3>
+
+            <ul>
+                <li>Avoid exposing plaintext and ciphertext pairs.</li>
+                <li>Do not depend on the secrecy of the algorithm.</li>
+                <li>Use modern encryption systems with strong key management.</li>
+            </ul>
+
+
+            <h3>4. Protection Against Chosen-Plaintext Attacks</h3>
+
+            <ul>
+                <li>Do not use classical Autokey encryption for sensitive communications.</li>
+                <li>Use established encryption algorithms with appropriate security analysis.</li>
+                <li>Protect secret keys from unauthorized access.</li>
+            </ul>
+
+
+            <h3>5. Protection Against Ciphertext-Only Attacks</h3>
+
+            <ul>
+                <li>Avoid using predictable encryption schemes for confidential data.</li>
+                <li>Use modern cryptographic algorithms.</li>
+                <li>Protect encryption keys and sensitive information.</li>
+            </ul>
+
+
+            <h3>6. Protection Against Key-Reuse Attacks</h3>
+
+            <ul>
+                <li>Avoid reusing the same initial key for different messages.</li>
+                <li>Use proper key generation and key management.</li>
+                <li>Use secure modern encryption protocols.</li>
+            </ul></div></section>
+            
+    <!-- ================= REAL-LIFE APPLICATIONS ================= -->
+
+    <section id="applications" class="section">
+
+        <h2>Real-Life Applications</h2>
+
+        <p class="subtitle">
+            Explore the historical importance, educational uses,
+            and practical relevance of the Autokey Vigenère Cipher.
+        </p>
+
+        <div class="info-content">
+
+            <h3>1. Historical Secret Communication</h3>
+
+            <p>
+                The Autokey Vigenère Cipher belongs to the
+                development of classical cryptography. It was
+                designed to improve upon repeating-key encryption
+                by extending the initial key using plaintext
+                characters.
+            </p>
+
+            <p>
+                Autokey techniques were part of the historical
+                development of methods for protecting confidential
+                written communication before modern computer-based
+                encryption became available.
+            </p>
+
+
+            <h3>2. Military and Diplomatic Communication History</h3>
+
+            <p>
+                Classical polyalphabetic ciphers were historically
+                important in military and diplomatic communication.
+                Governments and military organizations used
+                encryption techniques to protect sensitive
+                information from unauthorized readers.
+            </p>
+
+            <p>
+                Studying these techniques helps us understand
+                how secret communication developed and why
+                stronger encryption methods became necessary.
+            </p>
+
+
+            <h3>3. Information Security Education</h3>
+
+            <p>
+                One of the most important modern uses of the
+                Autokey Vigenère Cipher is education. Students
+                use it to understand the fundamental concepts
+                of cryptography and information security.
+            </p>
+
+            <ul>
+                <li>Understanding plaintext and ciphertext.</li>
+                <li>Learning polyalphabetic substitution.</li>
+                <li>Understanding keystream generation.</li>
+                <li>Learning modular arithmetic.</li>
+                <li>Studying encryption and decryption algorithms.</li>
+                <li>Understanding cryptographic weaknesses.</li>
+            </ul>
+
+
+            <h3>4. Programming and Software Development</h3>
+
+            <p>
+                The cipher can be implemented using programming
+                languages such as JavaScript, Python, Java and C++.
+                Developers and students can create interactive
+                applications to demonstrate encryption and
+                decryption.
+            </p>
+
+            <ul>
+                <li>Web-based encryption and decryption tools.</li>
+                <li>Interactive cryptography demonstrations.</li>
+                <li>Algorithm visualization projects.</li>
+                <li>Programming and logical problem-solving exercises.</li>
+                <li>Educational cryptography applications.</li>
+            </ul>
+
+
+            <h3>5. Cryptanalysis and Security Research</h3>
+
+            <p>
+                Researchers and students can study the Autokey
+                Vigenère Cipher to understand how classical
+                encryption systems can be analyzed and broken.
+                It provides an example for learning different
+                cryptanalytic techniques.
+            </p>
+
+            <ul>
+                <li>Brute-force analysis.</li>
+                <li>Known-plaintext analysis.</li>
+                <li>Frequency analysis.</li>
+                <li>Keystream analysis.</li>
+                <li>Comparison of classical encryption techniques.</li>
+            </ul>
+
+
+            <h3>6. Puzzle Games and Educational Challenges</h3>
+
+            <p>
+                Vigenère-family ciphers can be used in puzzle
+                games, treasure hunts, escape rooms and
+                cryptography competitions. Participants encrypt
+                and decrypt secret messages to solve challenges.
+            </p>
+
+            <p>
+                These activities make cryptography more
+                interactive and help learners understand
+                substitution-based encryption.
+            </p>
+
+
+            <h3>7. Demonstration of Key Generation</h3>
+
+            <p>
+                Autokey Vigenère is useful for demonstrating
+                how an initial secret key can be extended
+                using plaintext characters to create a
+                keystream.
+            </p>
+
+            <p>
+                This helps students understand the difference
+                between repeating-key encryption and
+                plaintext-autokey encryption.
+            </p>
+
+
+            <h3>8. Modern-Day Relevance</h3>
+
+            <p>
+                Today, the Autokey Vigenère Cipher is mainly
+                used for educational demonstrations, historical
+                cryptography studies, programming exercises
+                and cryptanalysis research.
+            </p>
+
+            <p>
+                It is not recommended for modern banking,
+                online payments, password storage, confidential
+                messaging or military communication because
+                it does not provide modern cryptographic security.
+            </p>
+
+            <p>
+                Modern applications should use established
+                encryption standards such as AES-GCM, which
+                provide confidentiality and integrity when
+                implemented correctly.
+            </p>
+
+
+            <h3>9. Conclusion</h3>
+
+            <p>
+                The Autokey Vigenère Cipher is an important
+                classical encryption technique that helps
+                explain the evolution of cryptography.
+                Although it has historical and educational
+                value, its security limitations make it
+                unsuitable for protecting modern sensitive
+                information.
+            </p>
+
+            <div class="highlight-box">
+                <h3>Key Takeaway</h3>
+
+                <p>
+                    The Autokey Vigenère Cipher is valuable
+                    for learning how encryption algorithms
+                    work, understanding cryptographic attacks
+                    and exploring the history of information
+                    security. However, it should only be used
+                    for educational purposes, not real-world
+                    sensitive data protection.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= REFERENCES ================= -->
+
+    <section id="references" class="section">
+
+        <h2>References and Further Reading</h2>
+
+        <p class="subtitle">
+            Explore additional resources to learn more about
+            cryptography and information security.
+        </p>
+
+        <div class="info-content">
+
+            <ul class="reference-list">
+
+                <li>
+                    <a href="https://www.cryptool.org/"
+                       target="_blank" rel="noopener">
+                        CrypTool - Cryptography Learning Resources
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.britannica.com/topic/Vigenere-cipher"
+                       target="_blank" rel="noopener">
+                        Encyclopaedia Britannica - Vigenère Cipher
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final"
+                       target="_blank" rel="noopener">
+                        NIST - AES-GCM Encryption Standard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.cryptomuseum.com/"
+                       target="_blank" rel="noopener">
+                        Crypto Museum - History of Cryptography
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>AutoKey<span>Crypt</span></h3>
+
+        <p>
+            Autokey Vigenère Cipher |
+            Information Security Project
+        </p>
+
+        <p>
+            Designed for educational and academic purposes.
+        </p>
+
+        <p class="copyright">
+            © 2026 AutoKeyCrypt. All Rights Reserved.
+        </p>
+
+    </footer>
