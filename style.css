@@ -1,0 +1,264 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Navigation */
+header {
+    background: #111c32;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+}
+
+.logo {
+    font-size: 25px;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+/* Home Section */
+.home {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(circle at center, #19345a, #0b1120 70%);
+}
+
+.home-content {
+    max-width: 800px;
+}
+
+.tagline {
+    color: #38bdf8;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.home h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.home h1 span {
+    color: #38bdf8;
+}
+
+.home h3 {
+    color: #93c5fd;
+    margin-bottom: 20px;
+}
+
+.home p {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #38bdf8;
+    color: #0b1120;
+}
+
+/* Common Sections */
+.section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 32px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 35px;
+}
+
+/* Cipher Boxes */
+.cipher-box {
+    max-width: 650px;
+    margin: auto;
+    background: #162238;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #263b59;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cipher-box label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #e2e8f0;
+}
+
+.cipher-box input,
+.cipher-box textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background: #0b1120;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+.cipher-box textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.cipher-box input:focus,
+.cipher-box textarea:focus {
+    border-color: #38bdf8;
+}
+
+.cipher-box button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cipher-box button:hover {
+    background: #38bdf8;
+    color: #0b1120;
+}
+
+/* Information */
+.info-content {
+    max-width: 850px;
+    margin: 35px auto 0;
+    text-align: left;
+    background: #162238;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #263b59;
+}
+
+.info-content h3 {
+    color: #38bdf8;
+    margin: 25px 0 10px;
+}
+
+.info-content p,
+.info-content li {
+    color: #cbd5e1;
+}
+
+.info-content ul {
+    padding-left: 25px;
+}
+
+.formula {
+    background: #0b1120;
+    color: #7dd3fc;
+    padding: 15px;
+    border-radius: 7px;
+    margin: 12px 0;
+    font-size: 19px;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background: #111c32;
+    padding: 30px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+footer h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home h1 {
+        font-size: 34px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .cipher-box,
+    .info-content {
+        padding: 20px;
+    }
+}
